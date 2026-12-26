@@ -1,0 +1,650 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AI Шпаргалка: Claude vs Antigravity vs Codex</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    :root {
+      --background: #0f1117;
+      --card: #171a23;
+      --border: #2a2f3d;
+      --foreground: #f1f5f9;
+      --muted-foreground: #94a3b8;
+      --primary: #3b82f6;
+      --primary-foreground: #ffffff;
+      --secondary: #1e293b;
+      --secondary-foreground: #e2e8f0;
+      --code-foreground: #93c5fd;
+      --success: #22c55e;
+      --warning: #f59e0b;
+      --error: #ef4444;
+      --chart-1: #f97316;
+      --chart-2: #3b82f6;
+      --chart-3: #10b981;
+    }
+    @media (prefers-color-scheme: light) {
+      :root {
+        --background: #f8fafc;
+        --card: #ffffff;
+        --border: #e2e8f0;
+        --foreground: #0f172a;
+        --muted-foreground: #475569;
+        --primary: #2563eb;
+        --primary-foreground: #ffffff;
+        --secondary: #f1f5f9;
+        --secondary-foreground: #1e293b;
+        --code-foreground: #1d4ed8;
+        --success: #16a34a;
+        --warning: #d97706;
+        --error: #dc2626;
+        --chart-1: #ea580c;
+        --chart-2: #2563eb;
+        --chart-3: #059669;
+      }
+    }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+    }
+    .tab-btn { transition: all 0.15s ease; }
+    .tab-btn[aria-selected="true"] {
+      background: var(--primary);
+      color: var(--primary-foreground);
+      border-color: var(--primary);
+    }
+    .scenario-btn[data-active="true"] {
+      border-color: var(--primary);
+      background: var(--secondary);
+    }
+    .bar-fill { transition: width 0.45s cubic-bezier(0.22, 1, 0.36, 1); }
+  </style>
+</head>
+<body class="bg-[var(--background)] text-[var(--foreground)] antialiased m-0 p-0">
+  <div class="max-w-6xl mx-auto px-4 sm:px-6 py-6 space-y-6">
+
+    <header class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-5 sm:p-6">
+      <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-4">
+        <div class="space-y-1.5">
+          <div class="inline-flex items-center gap-2 text-xs font-medium px-2.5 py-1 rounded-full bg-[var(--secondary)] text-[var(--secondary-foreground)] border border-[var(--border)]">
+            <span>Интерактивная инфографика и шпаргалка</span>
+            <span class="opacity-60">•</span>
+            <span>2026</span>
+          </div>
+          <h1 class="text-2xl sm:text-3xl font-bold tracking-tight text-[var(--foreground)]">
+            Claude vs Antigravity vs Codex
+          </h1>
+          <p class="text-sm text-[var(--muted-foreground)] max-w-2xl">
+            Кто что умеет, сильные и слабые стороны, разница между моделями (Opus / Sonnet, Neon / Carbon / Hydrogen, GPT-6 Sol / Astra / Luna) и карта всех сервисов экосистем.
+          </p>
+        </div>
+        <div class="flex flex-wrap gap-2 text-xs">
+          <span class="px-3 py-1.5 rounded-lg border border-[var(--border)] bg-[var(--background)] font-medium flex items-center gap-2">
+            <span class="w-2.5 h-2.5 rounded-full inline-block" style="background: var(--chart-1)"></span>
+            Claude (Anthropic)
+          </span>
+          <span class="px-3 py-1.5 rounded-lg border border-[var(--border)] bg-[var(--background)] font-medium flex items-center gap-2">
+            <span class="w-2.5 h-2.5 rounded-full inline-block" style="background: var(--chart-2)"></span>
+            Antigravity (Google)
+          </span>
+          <span class="px-3 py-1.5 rounded-lg border border-[var(--border)] bg-[var(--background)] font-medium flex items-center gap-2">
+            <span class="w-2.5 h-2.5 rounded-full inline-block" style="background: var(--chart-3)"></span>
+            Codex (OpenAI)
+          </span>
+        </div>
+      </div>
+
+      <nav class="mt-5 pt-4 border-t border-[var(--border)] flex gap-2 overflow-x-auto whitespace-nowrap pb-1" role="tablist">
+        <button class="tab-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-medium border border-[var(--border)] bg-[var(--background)] text-[var(--foreground)] cursor-pointer" data-tab="overview" aria-selected="true" role="tab">
+          1. Инфографика и сравнение
+        </button>
+        <button class="tab-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-medium border border-[var(--border)] bg-[var(--background)] text-[var(--foreground)] cursor-pointer" data-tab="models" aria-selected="false" role="tab">
+          2. Модели (Opus, Sonnet, Neon, Sol...)
+        </button>
+        <button class="tab-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-medium border border-[var(--border)] bg-[var(--background)] text-[var(--foreground)] cursor-pointer" data-tab="services" aria-selected="false" role="tab">
+          3. Сервисы (Flow, NotebookLM, Sora...)
+        </button>
+        <button class="tab-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-medium border border-[var(--border)] bg-[var(--background)] text-[var(--foreground)] cursor-pointer" data-tab="picker" aria-selected="false" role="tab">
+          4. Что открыть под задачу?
+        </button>
+      </nav>
+    </header>
+
+    <section id="tab-overview" class="tab-panel space-y-6">
+      <div class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-5 sm:p-6 space-y-5">
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2">
+          <div>
+            <h2 class="text-lg font-bold">Профиль сильных сторон (по 10-балльной шкале)</h2>
+            <p class="text-xs text-[var(--muted-foreground)]">Сравнение практической эффективности платформ и их экосистем в реальных задачах</p>
+          </div>
+          <div class="flex items-center gap-4 text-xs text-[var(--muted-foreground)]">
+            <span class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-sm inline-block" style="background: var(--chart-1)"></span>Claude</span>
+            <span class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-sm inline-block" style="background: var(--chart-2)"></span>Antigravity</span>
+            <span class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-sm inline-block" style="background: var(--chart-3)"></span>Codex</span>
+          </div>
+        </div>
+        <div id="scorecard-bars" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-3 gap-5">
+        <article class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-5 flex flex-col justify-between space-y-4">
+          <div class="space-y-4">
+            <div class="flex items-start justify-between gap-3">
+              <div>
+                <div class="text-xs font-semibold uppercase tracking-wider" style="color: var(--chart-1)">Anthropic</div>
+                <h3 class="text-xl font-bold mt-0.5">Claude</h3>
+                <p class="text-xs text-[var(--muted-foreground)]">«Архитектор, писатель и вдумчивый инженер»</p>
+              </div>
+              <span class="px-2.5 py-1 rounded-lg text-xs font-semibold border border-[var(--border)] bg-[var(--background)]">Топ по тексту и UI</span>
+            </div>
+            <div class="p-3 rounded-xl bg-[var(--background)] border border-[var(--border)] text-xs">
+              <span class="font-semibold">Главная суперсила:</span>
+              <span class="text-[var(--muted-foreground)]"> максимально чистый, осмысленный код, естественный язык без «воды», сильный дизайн фронтенда и аккуратная работа с документами (Cowork).</span>
+            </div>
+            <div class="space-y-2">
+              <h4 class="text-xs font-bold uppercase tracking-wider text-[var(--success)]">Сильные стороны</h4>
+              <ul class="space-y-1.5 text-xs text-[var(--foreground)] list-disc pl-4">
+                <li><strong>Качество кода и рефакторинга:</strong> отлично держит стиль проекта, редко ломает соседние модули.</li>
+                <li><strong>Лучшие тексты и редактура:</strong> живой стиль на русском и английском, сильная структура.</li>
+                <li><strong>Claude Code + Cowork:</strong> мощный терминальный агент для кода и отдельный режим для офисных файлов (PDF, Word, Excel).</li>
+                <li><strong>Визуал и фронтенд:</strong> Opus и Sonnet отлично верстают чистые интерфейсы и Artifacts.</li>
+              </ul>
+            </div>
+            <div class="space-y-2">
+              <h4 class="text-xs font-bold uppercase tracking-wider text-[var(--error)]">Слабые стороны</h4>
+              <ul class="space-y-1.5 text-xs text-[var(--muted-foreground)] list-disc pl-4">
+                <li><strong>Нет своей генерации видео и картинок</strong> (нет аналога Veo или Sora).</li>
+                <li><strong>Жёсткие лимиты на Opus:</strong> флагманская модель быстро расходует квоту на подписке.</li>
+                <li><strong>Слабее встроенная мультимедиа-экосистема</strong> (нет аналога NotebookLM с подкастами или Google Flow).</li>
+              </ul>
+            </div>
+          </div>
+          <div class="pt-3 border-t border-[var(--border)] text-xs text-[var(--muted-foreground)]">
+            <strong class="text-[var(--foreground)]">Когда открывать:</strong> архитектура, сложный рефакторинг, UI/UX, написание текстов, разбор больших документов.
+          </div>
+        </article>
+
+        <article class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-5 flex flex-col justify-between space-y-4">
+          <div class="space-y-4">
+            <div class="flex items-start justify-between gap-3">
+              <div>
+                <div class="text-xs font-semibold uppercase tracking-wider" style="color: var(--chart-2)">Google</div>
+                <h3 class="text-xl font-bold mt-0.5">Antigravity + Google AI</h3>
+                <p class="text-xs text-[var(--muted-foreground)]">«Командный центр агентов и мультимедиа-империя»</p>
+              </div>
+              <span class="px-2.5 py-1 rounded-lg text-xs font-semibold border border-[var(--border)] bg-[var(--background)]">Топ по экосистеме</span>
+            </div>
+            <div class="p-3 rounded-xl bg-[var(--background)] border border-[var(--border)] text-xs">
+              <span class="font-semibold">Главная суперсила:</span>
+              <span class="text-[var(--muted-foreground)]"> полноценная агентная платформа (IDE + App + встроенный браузер + субагенты + генерация картинок) плюс лучшая мультимодальная экосистема (Flow, Veo, NotebookLM, Workspace).</span>
+            </div>
+            <div class="space-y-2">
+              <h4 class="text-xs font-bold uppercase tracking-wider text-[var(--success)]">Сильные стороны</h4>
+              <ul class="space-y-1.5 text-xs text-[var(--foreground)] list-disc pl-4">
+                <li><strong>Mission Control для агентов:</strong> параллельные субагенты, встроенный браузер-тестировщик, интерактивные HTML-артефакты, расписания.</li>
+                <li><strong>Гигантский контекст и мультимодальность:</strong> нативно понимает видео, аудио, PDF, скриншоты и огромные кодовые базы.</li>
+                <li><strong>Уникальные сервисы Google:</strong> Google Flow + Veo (видео 4K), NotebookLM (работа с источниками и подкасты), Gmail/Docs/Drive.</li>
+                <li><strong>Режим Orchestrator:</strong> умная модель планирует, быстрая — исполняет (экономия времени и квот).</li>
+              </ul>
+            </div>
+            <div class="space-y-2">
+              <h4 class="text-xs font-bold uppercase tracking-wider text-[var(--error)]">Слабые стороны</h4>
+              <ul class="space-y-1.5 text-xs text-[var(--muted-foreground)] list-disc pl-4">
+                <li><strong>Разрозненность сервисов:</strong> нужно знать, что видео — в Flow, источники — в NotebookLM, код — в Antigravity, API — в AI Studio.</li>
+                <li><strong>Доступ к флагманам:</strong> Neon и Carbon требуют платного тарифа Pro/Ultra/Team/PAYG.</li>
+                <li><strong>Склонность к многословности</strong> в текстовых ответах, если не задать краткий формат.</li>
+              </ul>
+            </div>
+          </div>
+          <div class="pt-3 border-t border-[var(--border)] text-xs text-[var(--muted-foreground)]">
+            <strong class="text-[var(--foreground)]">Когда открывать:</strong> full-stack проекты с браузерной проверкой, параллельные агенты, видео/аудио/фото, работа с PDF/YouTube и Google Workspace.
+          </div>
+        </article>
+
+        <article class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-5 flex flex-col justify-between space-y-4">
+          <div class="space-y-4">
+            <div class="flex items-start justify-between gap-3">
+              <div>
+                <div class="text-xs font-semibold uppercase tracking-wider" style="color: var(--chart-3)">OpenAI</div>
+                <h3 class="text-xl font-bold mt-0.5">Codex + ChatGPT</h3>
+                <p class="text-xs text-[var(--muted-foreground)]">«Инженерный спецназ, логика и универсальный комбайн»</p>
+              </div>
+              <span class="px-2.5 py-1 rounded-lg text-xs font-semibold border border-[var(--border)] bg-[var(--background)]">Топ по логике и CLI</span>
+            </div>
+            <div class="p-3 rounded-xl bg-[var(--background)] border border-[var(--border)] text-xs">
+              <span class="font-semibold">Главная суперсила:</span>
+              <span class="text-[var(--muted-foreground)]"> железобетонная алгоритмическая логика, поиск хитрых багов, сверхбыстрый Rust CLI с песочницей на уровне ядра ОС, облачные задачи и сильный ChatGPT (Voice, Deep Research, Sora).</span>
+            </div>
+            <div class="space-y-2">
+              <h4 class="text-xs font-bold uppercase tracking-wider text-[var(--success)]">Сильные стороны</h4>
+              <ul class="space-y-1.5 text-xs text-[var(--foreground)] list-disc pl-4">
+                <li><strong>Глубокий дебаг и алгоритмы:</strong> модели GPT-6 Sol / Astra и линейка reasoning блестяще находят скрытые баги и крайние случаи.</li>
+                <li><strong>Безопасный CLI и CI/CD:</strong> песочница уровня ядра ОС, режим <code class="text-[var(--code-foreground)]">codex exec</code> для авто-ревью PR и скриптов.</li>
+                <li><strong>Облачная параллельность:</strong> можно запустить несколько задач Codex в облачных контейнерах прямо из веба/приложения.</li>
+                <li><strong>Сильная экосистема ChatGPT:</strong> лучший голосовой режим (Voice), Deep Research, Sora (видео) и точная генерация текста на картинках.</li>
+              </ul>
+            </div>
+            <div class="space-y-2">
+              <h4 class="text-xs font-bold uppercase tracking-wider text-[var(--error)]">Слабые стороны</h4>
+              <ul class="space-y-1.5 text-xs text-[var(--muted-foreground)] list-disc pl-4">
+                <li><strong>Сухой, «инженерный» интерфейс Codex:</strong> меньше визуальных интерактивных артефактов, чем в Antigravity и Claude.</li>
+                <li><strong>Тексты на русском</strong> чаще звучат шаблонно («в современном мире...»), если не править промптом.</li>
+                <li><strong>Медиа-инструменты (Sora, Voice)</strong> живут отдельно в ChatGPT, а не в Codex.</li>
+              </ul>
+            </div>
+          </div>
+          <div class="pt-3 border-t border-[var(--border)] text-xs text-[var(--muted-foreground)]">
+            <strong class="text-[var(--foreground)]">Когда открывать:</strong> сложные баги, бэкенд/алгоритмы, код-ревью и CI/CD, фоновые облачные PR, голосовой брейншторм в ChatGPT.
+          </div>
+        </article>
+      </div>
+
+      <div class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-5">
+        <h3 class="text-sm font-bold mb-2">Золотая связка (как профи комбинируют все 3 AI)</h3>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-3 text-xs">
+          <div class="p-3 rounded-xl bg-[var(--background)] border border-[var(--border)]">
+            <div class="font-semibold mb-1" style="color: var(--chart-1)">1. Идея, архитектура и UI → Claude</div>
+            <p class="text-[var(--muted-foreground)]">Продумать концепцию, написать ТЗ, спроектировать дизайн и чистый код интерфейса.</p>
+          </div>
+          <div class="p-3 rounded-xl bg-[var(--background)] border border-[var(--border)]">
+            <div class="font-semibold mb-1" style="color: var(--chart-2)">2. Сборка, браузер и медиа → Antigravity</div>
+            <p class="text-[var(--muted-foreground)]">Собрать проект с субагентами, прогнать проверку в браузере, сделать видео в Flow / картинки / разбор PDF в NotebookLM.</p>
+          </div>
+          <div class="p-3 rounded-xl bg-[var(--background)] border border-[var(--border)]">
+            <div class="font-semibold mb-1" style="color: var(--chart-3)">3. Жёсткий ревью и сложные баги → Codex</div>
+            <p class="text-[var(--muted-foreground)]">Натравить Codex на готовый код для поиска уязвимостей, race conditions, сложных багов и автоматизации в терминале.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="tab-models" class="tab-panel hidden space-y-6">
+      <div class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-5 sm:p-6 space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <span class="text-xs font-semibold uppercase tracking-wider" style="color: var(--chart-1)">Anthropic Claude</span>
+            <h2 class="text-lg font-bold">Разница между Opus, Sonnet, Haiku (и Fable)</h2>
+          </div>
+          <span class="text-xs px-2.5 py-1 rounded-lg bg-[var(--secondary)] text-[var(--secondary-foreground)]">Главное правило: 80% задач — Sonnet, 20% самых сложных — Opus</span>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+          <div class="p-4 rounded-xl bg-[var(--background)] border border-[var(--border)] space-y-2.5">
+            <div class="flex items-center justify-between">
+              <span class="text-base font-bold">Claude Opus</span>
+              <span class="text-xs px-2 py-0.5 rounded-md font-medium" style="background: var(--chart-1); color: var(--primary-foreground);">Флагман / Мозг</span>
+            </div>
+            <p class="text-xs text-[var(--muted-foreground)]">Самая умная и внимательная модель Anthropic. Думает глубже всех, но медленнее и быстрее тратит лимиты.</p>
+            <div class="text-xs space-y-1 pt-1 border-t border-[var(--border)]">
+              <div><strong>Зачем брать:</strong></div>
+              <ul class="list-disc pl-4 text-[var(--muted-foreground)] space-y-0.5">
+                <li>Проектирование архитектуры с нуля</li>
+                <li>Многошаговые агентные задачи на десятки файлов</li>
+                <li>Сложный дизайн UI/UX и чтение плотных графиков</li>
+                <li>Важнейшие тексты, стратегии, аудит безопасности</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="p-4 rounded-xl bg-[var(--background)] border border-[var(--border)] space-y-2.5">
+            <div class="flex items-center justify-between">
+              <span class="text-base font-bold">Claude Sonnet</span>
+              <span class="text-xs px-2 py-0.5 rounded-md font-medium bg-[var(--secondary)] text-[var(--secondary-foreground)]">Рабочая лошадка</span>
+            </div>
+            <p class="text-xs text-[var(--muted-foreground)]">Идеальный баланс ума и скорости. По качеству почти догоняет Opus, но работает в разы быстрее и экономнее.</p>
+            <div class="text-xs space-y-1 pt-1 border-t border-[var(--border)]">
+              <div><strong>Зачем брать:</strong></div>
+              <ul class="list-disc pl-4 text-[var(--muted-foreground)] space-y-0.5">
+                <li>Ежедневное написание фич и рефакторинг</li>
+                <li>Исправление понятных багов и написание тестов</li>
+                <li>Повседневные тексты, письма, резюме встреч</li>
+                <li>Работа в Claude Code и Cowork по умолчанию</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="p-4 rounded-xl bg-[var(--background)] border border-[var(--border)] space-y-2.5">
+            <div class="flex items-center justify-between">
+              <span class="text-base font-bold">Claude Haiku</span>
+              <span class="text-xs px-2 py-0.5 rounded-md font-medium border border-[var(--border)] text-[var(--muted-foreground)]">Спринтер</span>
+            </div>
+            <p class="text-xs text-[var(--muted-foreground)]">Сверхбыстрая и дешёвая модель для потоковых, простых и фоновых задач, где важна мгновенная реакция.</p>
+            <div class="text-xs space-y-1 pt-1 border-t border-[var(--border)]">
+              <div><strong>Зачем брать:</strong></div>
+              <ul class="list-disc pl-4 text-[var(--muted-foreground)] space-y-0.5">
+                <li>Классификация, парсинг и извлечение данных</li>
+                <li>Быстрые правки, переводы, короткие вопросы</li>
+                <li>Массовые вызовы через API и простые субагенты</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+        <p class="text-xs text-[var(--muted-foreground)]">
+          <strong>Бонус — Claude Fable (Mythos-класс):</strong> сверхтяжёлый уровень рассуждений для экстремально длинных автономных задач и сложнейшей формальной логики, где даже Opus упирается в потолок.
+        </p>
+      </div>
+
+      <div class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-5 sm:p-6 space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <span class="text-xs font-semibold uppercase tracking-wider" style="color: var(--chart-2)">Google Antigravity</span>
+            <h2 class="text-lg font-bold">Модели Antigravity: Neon, Carbon, Hydrogen и Orchestrator</h2>
+          </div>
+          <span class="text-xs px-2.5 py-1 rounded-lg bg-[var(--secondary)] text-[var(--secondary-foreground)]">Фишка: регулируемый уровень мышления (Low → Extra)</span>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
+          <div class="p-4 rounded-xl bg-[var(--background)] border border-[var(--border)] space-y-2">
+            <div class="flex items-center justify-between gap-2">
+              <span class="font-bold text-sm">Gemini 4 Neon</span>
+              <span class="text-xs px-2 py-0.5 rounded-md font-medium" style="background: var(--chart-2); color: var(--primary-foreground);">Флагман</span>
+            </div>
+            <p class="text-xs text-[var(--muted-foreground)]">Топовая reasoning-модель с уровнями думания <code class="text-[var(--code-foreground)]">Low / Medium / High / Extra</code>.</p>
+            <p class="text-xs"><strong>Для чего:</strong> сложная архитектура, трудные баги, планирование больших систем. (Платные Pro / Ultra / Team / PAYG).</p>
+          </div>
+
+          <div class="p-4 rounded-xl bg-[var(--background)] border border-[var(--border)] space-y-2">
+            <div class="flex items-center justify-between gap-2">
+              <span class="font-bold text-sm">Gemini 4 Carbon</span>
+              <span class="text-xs px-2 py-0.5 rounded-md font-medium bg-[var(--secondary)] text-[var(--secondary-foreground)]">Баланс</span>
+            </div>
+            <p class="text-xs text-[var(--muted-foreground)]">Фронтирная модель для повседневной разработки с отличным соотношением скорости и интеллекта.</p>
+            <p class="text-xs"><strong>Для чего:</strong> ежедневная разработка, фичи, UI, рефакторинг, работа с браузером и файлами.</p>
+          </div>
+
+          <div class="p-4 rounded-xl bg-[var(--background)] border border-[var(--border)] space-y-2">
+            <div class="flex items-center justify-between gap-2">
+              <span class="font-bold text-sm">Gemini 4 Hydrogen</span>
+              <span class="text-xs px-2 py-0.5 rounded-md font-medium border border-[var(--border)] text-[var(--muted-foreground)]">Быстрая</span>
+            </div>
+            <p class="text-xs text-[var(--muted-foreground)]">Лёгкая, очень быстрая модель, доступная на всех планах (включая Free).</p>
+            <p class="text-xs"><strong>Для чего:</strong> мелкие правки, шаблоны, быстрый поиск по проекту, массовые рутинные шаги.</p>
+          </div>
+
+          <div class="p-4 rounded-xl bg-[var(--background)] border border-[var(--border)] space-y-2">
+            <div class="flex items-center justify-between gap-2">
+              <span class="font-bold text-sm">Orchestrator</span>
+              <span class="text-xs px-2 py-0.5 rounded-md font-medium border border-[var(--border)] text-[var(--foreground)]">Гибрид</span>
+            </div>
+            <p class="text-xs text-[var(--muted-foreground)]">Связка: тяжёлый планировщик (Neon/Carbon) строит план, а быстрый исполнитель (Hydrogen) делает рутину.</p>
+            <p class="text-xs"><strong>Для чего:</strong> большие задачи, где нужно и не ошибиться в архитектуре, и не ждать вечность.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-5 sm:p-6 space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <span class="text-xs font-semibold uppercase tracking-wider" style="color: var(--chart-3)">OpenAI Codex &amp; ChatGPT</span>
+            <h2 class="text-lg font-bold">Модели OpenAI: GPT-6 Sol, Astra, Luna (и o-серия)</h2>
+          </div>
+          <span class="text-xs px-2.5 py-1 rounded-lg bg-[var(--secondary)] text-[var(--secondary-foreground)]">Фишка: заточка под терминал, тесты и строгую логику</span>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+          <div class="p-4 rounded-xl bg-[var(--background)] border border-[var(--border)] space-y-2">
+            <div class="flex items-center justify-between">
+              <span class="font-bold text-sm">GPT-6 Astra</span>
+              <span class="text-xs px-2 py-0.5 rounded-md font-medium" style="background: var(--chart-3); color: var(--primary-foreground);">Тяжеловес</span>
+            </div>
+            <p class="text-xs text-[var(--muted-foreground)]">Самая мощная модель OpenAI для глубокого анализа, науки, сложных алгоритмов и стратегической архитектуры.</p>
+            <p class="text-xs"><strong>Для чего:</strong> когда задача не решается обычным кодингом — математика, сложная оптимизация, аудит.</p>
+          </div>
+
+          <div class="p-4 rounded-xl bg-[var(--background)] border border-[var(--border)] space-y-2">
+            <div class="flex items-center justify-between">
+              <span class="font-bold text-sm">GPT-6.1 / 6.2 Sol</span>
+              <span class="text-xs px-2 py-0.5 rounded-md font-medium bg-[var(--secondary)] text-[var(--secondary-foreground)]">Кодинг-флагман</span>
+            </div>
+            <p class="text-xs text-[var(--muted-foreground)]">Главная рекомендованная модель для Codex CLI и облачных агентов. Топ в Terminal-Bench и агентном кодинге.</p>
+            <p class="text-xs"><strong>Для чего:</strong> основной режим в Codex — написание фич, поиск сложных багов, ревью PR, скрипты.</p>
+          </div>
+
+          <div class="p-4 rounded-xl bg-[var(--background)] border border-[var(--border)] space-y-2">
+            <div class="flex items-center justify-between">
+              <span class="font-bold text-sm">GPT-6 Luna</span>
+              <span class="text-xs px-2 py-0.5 rounded-md font-medium border border-[var(--border)] text-[var(--muted-foreground)]">Лёгкая</span>
+            </div>
+            <p class="text-xs text-[var(--muted-foreground)]">Компактная и быстрая модель для коротких итераций, парсинга и рутинных скриптов.</p>
+            <p class="text-xs"><strong>Для чего:</strong> быстрые правки, автогенерация шаблонов, дешёвые фоновые задачи.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-5 sm:p-6 space-y-3">
+        <h3 class="text-base font-bold">Шпаргалка соответствий: аналоги моделей между собой</h3>
+        <div class="overflow-x-auto">
+          <table class="w-full text-left border-collapse text-xs sm:text-sm">
+            <thead>
+              <tr class="border-b border-[var(--border)] text-[var(--muted-foreground)]">
+                <th class="py-2.5 pr-4 font-semibold">Уровень задачи</th>
+                <th class="py-2.5 px-4 font-semibold" style="color: var(--chart-1)">Claude</th>
+                <th class="py-2.5 px-4 font-semibold" style="color: var(--chart-2)">Antigravity</th>
+                <th class="py-2.5 pl-4 font-semibold" style="color: var(--chart-3)">Codex / OpenAI</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-[var(--border)]">
+              <tr>
+                <td class="py-3 pr-4 font-medium">Максимум ума (архитектура, сложнейшие баги)</td>
+                <td class="py-3 px-4">Opus / Fable</td>
+                <td class="py-3 px-4">Gemini 4 Neon (High/Extra)</td>
+                <td class="py-3 pl-4">GPT-6 Astra / GPT-6.2 Sol</td>
+              </tr>
+              <tr>
+                <td class="py-3 pr-4 font-medium">Ежедневная работа (код, фичи, тексты)</td>
+                <td class="py-3 px-4">Sonnet</td>
+                <td class="py-3 px-4">Gemini 4 Carbon / Neon (Med)</td>
+                <td class="py-3 pl-4">GPT-6.1 Sol</td>
+              </tr>
+              <tr>
+                <td class="py-3 pr-4 font-medium">Скорость и экономия (рутина, мелкие правки)</td>
+                <td class="py-3 px-4">Haiku</td>
+                <td class="py-3 px-4">Gemini 4 Hydrogen</td>
+                <td class="py-3 pl-4">GPT-6 Luna</td>
+              </tr>
+              <tr>
+                <td class="py-3 pr-4 font-medium">Умный гибрид (план + быстрое исполнение)</td>
+                <td class="py-3 px-4">Opus → субагенты Sonnet/Haiku</td>
+                <td class="py-3 px-4">Orchestrator (встроен)</td>
+                <td class="py-3 pl-4">Astra/Sol → скрипты / Luna</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section id="tab-services" class="tab-panel hidden space-y-5">
+      <div class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+        <div>
+          <h2 class="text-lg font-bold">Карта сервисов трёх экосистем</h2>
+          <p class="text-xs text-[var(--muted-foreground)]">Всё, что есть вокруг чатов: от Google Flow и NotebookLM до Claude Cowork и Sora</p>
+        </div>
+        <div class="flex flex-wrap gap-2 text-xs" id="service-filters">
+          <button class="svc-filter px-3 py-1.5 rounded-lg border border-[var(--border)] font-medium cursor-pointer" data-filter="all" style="background: var(--primary); color: var(--primary-foreground);">Все</button>
+          <button class="svc-filter px-3 py-1.5 rounded-lg border border-[var(--border)] bg-[var(--background)] font-medium cursor-pointer" data-filter="google">Google / Antigravity</button>
+          <button class="svc-filter px-3 py-1.5 rounded-lg border border-[var(--border)] bg-[var(--background)] font-medium cursor-pointer" data-filter="anthropic">Anthropic / Claude</button>
+          <button class="svc-filter px-3 py-1.5 rounded-lg border border-[var(--border)] bg-[var(--background)] font-medium cursor-pointer" data-filter="openai">OpenAI / Codex</button>
+        </div>
+      </div>
+      <div id="services-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+    </section>
+
+    <section id="tab-picker" class="tab-panel hidden space-y-5">
+      <div class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-5 sm:p-6 space-y-5">
+        <div>
+          <h2 class="text-lg font-bold">Интерактивный навигатор: что открыть под вашу задачу?</h2>
+          <p class="text-xs text-[var(--muted-foreground)]">Нажмите на задачу — получите оптимальную платформу, конкретную модель и практический совет</p>
+        </div>
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+          <div id="scenario-list" class="lg:col-span-5 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-1 gap-2"></div>
+          <div id="scenario-detail" class="lg:col-span-7 bg-[var(--background)] border border-[var(--border)] rounded-2xl p-5 space-y-4"></div>
+        </div>
+      </div>
+    </section>
+
+  </div>
+
+  <script>
+    const SCORECARD = [
+      { label: 'Код, рефакторинг и UI', claude: 9.6, agy: 9.2, codex: 9.4, note: 'Claude лидирует в чистоте UI/кода, Codex — в алгоритмах и багах, Antigravity — в full-stack + браузер.' },
+      { label: 'Глубина логики и сложный дебаг', claude: 9.2, agy: 9.0, codex: 9.7, note: 'Codex (GPT-6 Sol/Astra) и Claude Opus сильнее всего в поиске скрытых багов и сложной логике.' },
+      { label: 'Тексты, стиль и документы', claude: 9.8, agy: 8.6, codex: 8.5, note: 'Claude пишет наиболее естественно и структурно; Cowork отлично работает с Word/PDF/Excel.' },
+      { label: 'Видео, аудио и картинки', claude: 4.0, agy: 9.9, codex: 8.8, note: 'Google (Flow, Veo, Nano Banana, NotebookLM) вне конкуренции; у OpenAI сильные Sora и Voice.' },
+      { label: 'Агенты, браузер и автоматизация', claude: 8.9, agy: 9.7, codex: 9.1, note: 'Antigravity App объединяет субагентов, встроенный браузер, HTML-виджеты и расписания.' },
+      { label: 'Огромный контекст и источники', claude: 9.0, agy: 9.8, codex: 8.6, note: 'Gemini + NotebookLM + AI Studio лучше всех переваривают видео, аудио, книги и десятки PDF.' }
+    ];
+
+    const SERVICES = [
+      { eco: 'google', ecoLabel: 'Google', color: 'var(--chart-2)', tag: 'Код и агенты', name: 'Antigravity App / IDE / CLI', desc: 'Агентная среда разработки: параллельные субагенты, встроенный браузер для автотестов, интерактивные артефакты, расписания и расширения для VS Code / JetBrains.' },
+      { eco: 'google', ecoLabel: 'Google Labs', color: 'var(--chart-2)', tag: 'Видео и медиа', name: 'Google Flow', desc: 'Креативная AI-студия для создания видеороликов и сцен. Объединяет Veo (видео), генерацию картинок и аудио/музыку в единый монтажный пайплайн.' },
+      { eco: 'google', ecoLabel: 'Google', color: 'var(--chart-2)', tag: 'Видео 4K', name: 'Veo', desc: 'Флагманская видеомодель Google: кинематографичная генерация до 4K, продление сцен и правка видео текстом.' },
+      { eco: 'google', ecoLabel: 'Google', color: 'var(--chart-2)', tag: 'Исследования', name: 'NotebookLM', desc: 'Умная база знаний строго по вашим источникам (PDF, Google Docs, YouTube, сайты). Делает подкасты (Audio Overviews), конспекты и ответы без галлюцинаций.' },
+      { eco: 'google', ecoLabel: 'Google', color: 'var(--chart-2)', tag: 'Картинки', name: 'Nano Banana / Imagen / Whisk', desc: 'Генерация и ремикс изображений (можно смешать объект + сцену + стиль). Встроено и в Antigravity, и в сервисы Google.' },
+      { eco: 'google', ecoLabel: 'Google', color: 'var(--chart-2)', tag: 'Для разработчиков', name: 'Google AI Studio & Jules', desc: 'AI Studio — песочница с огромным контекстом (видео/аудио/код) и API. Jules — асинхронный облачный агент для задач в GitHub-репозиториях.' },
+      { eco: 'google', ecoLabel: 'Google', color: 'var(--chart-2)', tag: 'Офис и поиск', name: 'Gemini + Workspace', desc: 'Глубокое исследование (Deep Research) и нативная работа внутри Gmail, Docs, Sheets, Slides и Google Drive.' },
+      { eco: 'anthropic', ecoLabel: 'Anthropic', color: 'var(--chart-1)', tag: 'Код в терминале', name: 'Claude Code', desc: 'Агентный CLI и режим в приложении для программистов: сам читает проект, правит файлы, запускает тесты, работает с Git, MCP и Skills.' },
+      { eco: 'anthropic', ecoLabel: 'Anthropic', color: 'var(--chart-1)', tag: 'Офис и файлы', name: 'Claude Cowork', desc: 'Агент для не-кодерской работы: разбирает папки на ПК, делает таблицы Excel, презентации, отчёты Word/PDF и продолжает работу в облаке.' },
+      { eco: 'anthropic', ecoLabel: 'Anthropic', color: 'var(--chart-1)', tag: 'Чат и прототипы', name: 'Claude Web / Desktop + Artifacts', desc: 'Проекты с постоянным контекстом, мгновенный рендер интерактивных HTML/React/SVG прототипов прямо рядом с чатом и глубокий поиск.' },
+      { eco: 'openai', ecoLabel: 'OpenAI', color: 'var(--chart-3)', tag: 'Терминал и CI/CD', name: 'Codex CLI', desc: 'Open-source агент на Rust с песочницей на уровне ядра ОС. Поддерживает AGENTS.md, MCP и headless-режим (codex exec) для авто-ревью и пайплайнов.' },
+      { eco: 'openai', ecoLabel: 'OpenAI', color: 'var(--chart-3)', tag: 'Облачный кодинг', name: 'Codex App & Cloud Tasks', desc: 'Запуск параллельных инженерных задач в изолированных облачных контейнерах с привязкой к GitHub и общей подпиской ChatGPT.' },
+      { eco: 'openai', ecoLabel: 'OpenAI', color: 'var(--chart-3)', tag: 'Универсальный чат', name: 'ChatGPT (Voice, Deep Research, Canvas)', desc: 'Лучший живой голосовой режим для брейншторма, глубокие отчёты Deep Research, редактор Canvas и долгосрочная память.' },
+      { eco: 'openai', ecoLabel: 'OpenAI', color: 'var(--chart-3)', tag: 'Видео и фото', name: 'Sora & GPT Image', desc: 'Sora — генерация видео и раскадровок. GPT Image — генерация картинок с очень точным рендерингом текста (постеры, инфографика, макеты).' }
+    ];
+
+    const SCENARIOS = [
+      { id: 'arch', title: 'Спроектировать сложную архитектуру с нуля', winner: 'Claude (Opus) или Antigravity (Neon High)', winnerColor: 'var(--chart-1)', runnerUp: 'Codex (GPT-6 Astra)', why: 'Opus лучше всех держит общую картину, находит архитектурные противоречия и предлагает чистые, поддерживаемые абстракции без переусложнения.', tip: 'Сначала попросите план без кода (или через /plan), обсудите компромиссы, и только потом передавайте реализацию в Sonnet / Carbon / Sol.' },
+      { id: 'daily_code', title: 'Ежедневный кодинг, фичи и рефакторинг', winner: 'Claude Code (Sonnet) или Antigravity (Carbon / Orchestrator)', winnerColor: 'var(--chart-1)', runnerUp: 'Codex CLI (GPT-6.1 Sol)', why: 'Sonnet и Carbon дают максимальную скорость без потери качества, а Orchestrator в Antigravity сам разделяет планирование и рутинные правки.', tip: 'Не жгите квоту Opus/Astra на рутинные CRUD-фичи — переключайтесь на флагманы только когда средняя модель забуксовала.' },
+      { id: 'hard_bug', title: 'Найти хитрый баг, race condition или утечку', winner: 'Codex (GPT-6.2 Sol / Astra)', winnerColor: 'var(--chart-3)', runnerUp: 'Claude (Opus) / Antigravity (Neon Extra)', why: 'Модели OpenAI обладают очень сильной формальной и алгоритмической логикой и отлично проверяют гипотезы прямо в терминальной песочнице.', tip: 'Дайте Codex воспроизвести ошибку тестом в песочнице — так он проверит фикс на деле, а не на словах.' },
+      { id: 'frontend_browser', title: 'Сделать веб-приложение и проверить его в браузере', winner: 'Antigravity (Carbon / Neon + Browser Agent)', winnerColor: 'var(--chart-2)', runnerUp: 'Claude (Opus/Sonnet) для вёрстки', why: 'Antigravity сам запускает локальный сервер, открывает встроенный браузер, кликает по кнопкам, смотрит скриншоты и чинит вёрстку по факту.', tip: 'Комбо: дизайн-концепт можно набросать в Claude, а сборку и автотесты в браузере прогнать в Antigravity.' },
+      { id: 'video_media', title: 'Сделать видео, ролик, рекламу или раскадровку', winner: 'Google Flow + Veo', winnerColor: 'var(--chart-2)', runnerUp: 'OpenAI Sora', why: 'Google Flow даёт полноценный креативный пайплайн (сцена → кадры → видео Veo 4K → звук), а не просто одиночный промпт.', tip: 'Сценарий и промпты для сцен удобно написать в Claude, а генерировать видео — в Google Flow.' },
+      { id: 'pdf_research', title: 'Разобрать 20 PDF, лекции YouTube или книги', winner: 'Google NotebookLM', winnerColor: 'var(--chart-2)', runnerUp: 'Claude Projects / Cowork', why: 'NotebookLM отвечает строго по загруженным файлам со ссылками на цитаты и умеет превратить сухие документы в аудио-подкаст.', tip: 'Если нужно не просто изучить, а пересобрать данные в новую таблицу Excel или презентацию — берите Claude Cowork.' },
+      { id: 'writing', title: 'Написать сильный текст, пост, письмо или презентацию', winner: 'Claude (Opus / Sonnet)', winnerColor: 'var(--chart-1)', runnerUp: 'ChatGPT (Canvas)', why: 'У Claude самый живой и естественный русский язык, меньше канцеляризмов и AI-штампов, лучшее чувство ритма и аудитории.', tip: 'Для критически важных текстов (питч, статья, коммерческое предложение) включайте Opus; для ежедневных писем хватит Sonnet.' },
+      { id: 'office_files', title: 'Разобрать локальные папки, Word, Excel, отчёты', winner: 'Claude Cowork', winnerColor: 'var(--chart-1)', runnerUp: 'Antigravity App + Google Workspace', why: 'Cowork специально заточен под не-программистскую агентную работу с документами, таблицами и презентациями прямо в папках.', tip: 'Если ваши файлы уже живут в Google Drive / Sheets / Gmail — быстрее подключить Gemini / Antigravity с плагинами Workspace.' },
+      { id: 'cicd', title: 'Автоматизировать код-ревью и задачи в CI/CD', winner: 'Codex CLI (codex exec) + Cloud Tasks', winnerColor: 'var(--chart-3)', runnerUp: 'Claude Code headless / Google Jules', why: 'Codex CLI на Rust имеет встроенную песочницу уровня ядра ОС и выдаёт структурированный JSON для скриптов и GitHub Actions.', tip: 'Опишите правила проекта в AGENTS.md (для Codex) или CLAUDE.md / Rules (для Claude и Antigravity).' },
+      { id: 'voice', title: 'Подумать вслух, побрейнштормить на ходу', winner: 'ChatGPT Voice Mode', winnerColor: 'var(--chart-3)', runnerUp: 'Gemini Live', why: 'У ChatGPT наиболее естественный диалог голосом с минимальной задержкой и возможностью перебивать.', tip: 'После голосового брейншторма попросите выдать структурированное ТЗ и закиньте его в Antigravity или Claude Code.' }
+    ];
+
+    const scorecardEl = document.getElementById('scorecard-bars');
+    SCORECARD.forEach(item => {
+      const card = document.createElement('div');
+      card.className = 'p-4 rounded-xl bg-[var(--background)] border border-[var(--border)] space-y-2.5';
+      card.innerHTML = `
+        <div class="font-semibold text-sm">${item.label}</div>
+        <div class="space-y-2 text-xs">
+          <div class="flex items-center gap-2">
+            <span class="w-20 text-[var(--muted-foreground)] shrink-0">Claude</span>
+            <div class="flex-1 h-2.5 rounded-full bg-[var(--card)] border border-[var(--border)] overflow-hidden">
+              <div class="bar-fill h-full rounded-full" style="width:${item.claude * 10}%; background: var(--chart-1)"></div>
+            </div>
+            <span class="w-7 text-right font-mono font-semibold">${item.claude}</span>
+          </div>
+          <div class="flex items-center gap-2">
+            <span class="w-20 text-[var(--muted-foreground)] shrink-0">Antigravity</span>
+            <div class="flex-1 h-2.5 rounded-full bg-[var(--card)] border border-[var(--border)] overflow-hidden">
+              <div class="bar-fill h-full rounded-full" style="width:${item.agy * 10}%; background: var(--chart-2)"></div>
+            </div>
+            <span class="w-7 text-right font-mono font-semibold">${item.agy}</span>
+          </div>
+          <div class="flex items-center gap-2">
+            <span class="w-20 text-[var(--muted-foreground)] shrink-0">Codex</span>
+            <div class="flex-1 h-2.5 rounded-full bg-[var(--card)] border border-[var(--border)] overflow-hidden">
+              <div class="bar-fill h-full rounded-full" style="width:${item.codex * 10}%; background: var(--chart-3)"></div>
+            </div>
+            <span class="w-7 text-right font-mono font-semibold">${item.codex}</span>
+          </div>
+        </div>
+        <p class="text-xs text-[var(--muted-foreground)] pt-1">${item.note}</p>
+      `;
+      scorecardEl.appendChild(card);
+    });
+
+    const servicesGrid = document.getElementById('services-grid');
+    function renderServices(filter) {
+      servicesGrid.innerHTML = '';
+      const list = filter === 'all' ? SERVICES : SERVICES.filter(s => s.eco === filter);
+      list.forEach(s => {
+        const el = document.createElement('article');
+        el.className = 'bg-[var(--card)] border border-[var(--border)] rounded-2xl p-4 space-y-2.5 flex flex-col justify-between';
+        el.innerHTML = `
+          <div class="space-y-2">
+            <div class="flex items-center justify-between gap-2 text-xs">
+              <span class="font-semibold flex items-center gap-1.5">
+                <span class="w-2 h-2 rounded-full inline-block" style="background:${s.color}"></span>
+                ${s.ecoLabel}
+              </span>
+              <span class="px-2 py-0.5 rounded-md bg-[var(--background)] border border-[var(--border)] text-[var(--muted-foreground)]">${s.tag}</span>
+            </div>
+            <h3 class="text-base font-bold">${s.name}</h3>
+            <p class="text-xs text-[var(--muted-foreground)] leading-relaxed">${s.desc}</p>
+          </div>
+        `;
+        servicesGrid.appendChild(el);
+      });
+    }
+    renderServices('all');
+
+    document.querySelectorAll('.svc-filter').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.svc-filter').forEach(b => {
+          b.style.background = 'var(--background)';
+          b.style.color = 'var(--foreground)';
+        });
+        btn.style.background = 'var(--primary)';
+        btn.style.color = 'var(--primary-foreground)';
+        renderServices(btn.dataset.filter);
+      });
+    });
+
+    const scenarioList = document.getElementById('scenario-list');
+    const scenarioDetail = document.getElementById('scenario-detail');
+    function selectScenario(id) {
+      const s = SCENARIOS.find(x => x.id === id) || SCENARIOS[0];
+      document.querySelectorAll('.scenario-btn').forEach(b => {
+        b.dataset.active = (b.dataset.id === s.id) ? 'true' : 'false';
+      });
+      scenarioDetail.innerHTML = `
+        <div class="space-y-1">
+          <div class="text-xs text-[var(--muted-foreground)] uppercase tracking-wider font-semibold">Выбранная задача</div>
+          <h3 class="text-xl font-bold">${s.title}</h3>
+        </div>
+        <div class="p-4 rounded-xl bg-[var(--card)] border border-[var(--border)] space-y-2">
+          <div class="text-xs font-semibold uppercase tracking-wider" style="color:${s.winnerColor}">Лучший выбор (#1)</div>
+          <div class="text-lg font-bold">${s.winner}</div>
+          <p class="text-xs text-[var(--muted-foreground)] leading-relaxed">${s.why}</p>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
+          <div class="p-3.5 rounded-xl bg-[var(--card)] border border-[var(--border)] space-y-1">
+            <div class="font-semibold text-[var(--muted-foreground)]">Отличная альтернатива (#2)</div>
+            <div class="font-semibold text-sm">${s.runnerUp}</div>
+          </div>
+          <div class="p-3.5 rounded-xl bg-[var(--card)] border border-[var(--border)] space-y-1">
+            <div class="font-semibold text-[var(--success)]">Практический совет</div>
+            <div class="text-[var(--muted-foreground)] leading-relaxed">${s.tip}</div>
+          </div>
+        </div>
+      `;
+    }
+
+    SCENARIOS.forEach(s => {
+      const btn = document.createElement('button');
+      btn.className = 'scenario-btn text-left px-3.5 py-2.5 rounded-xl border border-[var(--border)] bg-[var(--background)] hover:bg-[var(--secondary)] text-xs sm:text-sm font-medium cursor-pointer transition';
+      btn.dataset.id = s.id;
+      btn.textContent = s.title;
+      btn.addEventListener('click', () => selectScenario(s.id));
+      scenarioList.appendChild(btn);
+    });
+    selectScenario(SCENARIOS[0].id);
+
+    document.querySelectorAll('.tab-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const target = btn.dataset.tab;
+        document.querySelectorAll('.tab-btn').forEach(b => b.setAttribute('aria-selected', b === btn ? 'true' : 'false'));
+        document.querySelectorAll('.tab-panel').forEach(p => {
+          p.classList.toggle('hidden', p.id !== 'tab-' + target);
+        });
+      });
+    });
+  </script>
+</body>
+</html>
